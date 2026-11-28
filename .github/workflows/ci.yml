@@ -42,7 +42,9 @@ jobs:
           name: beamer-lzu-linux
           path: |
             beamer-lzu-doc.pdf
+            main-en.pdf
             main.pdf
+            template-en.pdf
             template.pdf
             beamer-lzu-ctan.zip
           if-no-files-found: error

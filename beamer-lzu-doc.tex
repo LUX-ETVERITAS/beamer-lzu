@@ -17,8 +17,12 @@ and focus and closing pages. The theme is implemented in LaTeX3 and uses
 Beamer's normal overlay commands. The complete, editable presentation in
 \texttt{main.tex} demonstrates all of these features.
 
-The theme requires LuaLaTeX and the Beamer, TikZ, expl3, ctex, LuaTeX-ja,
-and Fandol packages. The example uses \texttt{ctex} with the Fandol font set.
+The theme requires a current LaTeX format, Beamer, TikZ, and
+\texttt{multicol}. Compile the supplied examples with LuaLaTeX. The
+English examples need no Chinese typesetting packages. The Chinese examples
+additionally use \texttt{ctex} with the Fandol font set. The short starting
+templates are \texttt{template-en.tex} and \texttt{template.tex}; the
+complete demonstrations are \texttt{main-en.tex} and \texttt{main.tex}.
 
 \section{First presentation}
 Keep \texttt{beamerthemeLZU.sty} and \texttt{assets/} together in the same
@@ -26,7 +30,6 @@ directory as the presentation, or install them together in a TeX tree.
 A minimal document is:
 \begin{verbatim}
 \documentclass[aspectratio=169,9pt,t]{beamer}
-\usepackage[UTF8,fontset=fandol]{ctex}
 \usetheme{LZU}
 \title{Presentation title}
 \author{Presenter}
@@ -34,7 +37,7 @@ A minimal document is:
 \date{\today}
 \begin{document}
 \maketitle
-\lzuoutline
+\lzuoutline[Outline]
 \section{Introduction}
 \subsection{Question}
 \begin{frame}{Question}
@@ -45,7 +48,9 @@ A minimal document is:
 \end{verbatim}
 Run \texttt{lualatex} three times to resolve the outline, navigation, and
 TikZ page positions. In this source distribution, \texttt{l3build doc}
-builds the documentation and both example presentations.
+builds the manual and all four example presentations. The resulting PDFs
+appear in the project root. Run \texttt{l3build check} to check navigation
+and frame numbering, then \texttt{l3build ctan} to create the upload archive.
 
 \section{Theme commands}
 \begin{description}
@@ -73,8 +78,9 @@ Write overlays using Beamer's \texttt{\string\pause},
 \texttt{\string\uncover}, \texttt{\string\visible}, and
 \texttt{overprint} constructs. Each overlay is a PDF page, so any PDF
 viewer can advance it one step at a time. Add the \texttt{handout}
-class option to merge overlays for printed notes. The six animated
-examples in \texttt{main.tex} retain their final state in handout mode.
+class option to merge overlays for printed notes. The animated examples
+in \texttt{main-en.tex} and \texttt{main.tex} retain their final state
+in handout mode.
 
 \section{License and credits}
 The theme is released under the MIT License. See \texttt{LICENSE} for the
