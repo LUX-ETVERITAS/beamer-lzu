@@ -19,6 +19,14 @@ visual identity assets from Touying-LZU. The building background also comes
 from that project. Their redistribution rights should be confirmed before
 submitting this distribution to CTAN.
 
+## Continuous integration
+
+GitHub Actions runs `l3build check` and `l3build doc` on Linux, macOS,
+and Windows. Linux also builds the CTAN ZIP and uploads the PDFs and ZIP as
+workflow artifacts. A `v*` tag publishes those artifacts in a GitHub release
+once all three platforms pass. CTAN submission is a separate step after
+confirming the redistribution rights of the university visual assets.
+
 ## 中文说明
 
 兰州大学 Beamer 幻灯片主题，使用 LaTeX3 实现，借鉴了 Oscar Tuo 的
