@@ -1,0 +1,50 @@
+\input regression-test.tex
+\documentclass{beamer}
+\usetheme{LZU}
+\title{Navigation test}
+
+% Capture the links Beamer actually typesets in the headline, including dots.
+\ExplSyntaxOn
+\seq_new:N \g__test_targets_seq
+\NewDocumentCommand \CaptureHeadline {}
+  {
+    \group_begin:
+      \cs_set_protected:Npn \hyperlink ##1##2
+        { \seq_gput_right:Nn \g__test_targets_seq {##1} ##2 }
+      \vbox_set:Nn \l_tmpa_box { \usebeamertemplate{headline} }
+    \group_end:
+  }
+\AddToHook{enddocument/end}
+  {
+    \START
+    \TYPE{Headline~links:~\seq_use:Nn \g__test_targets_seq {,~}}
+    \TYPE{Main~frames:~\insertmainframenumber}
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\maketitle
+\lzuoutline[Contents]
+\section{First}
+\subsection{Overlay}
+\begin{frame}{Two steps}
+  One\pause{} two.
+\end{frame}
+\lzufocus{Focus}
+\begin{frame}{Another frame}
+  Same subsection.
+\end{frame}
+\section{Second}
+\subsection{Continuation}
+\begin{frame}[allowframebreaks]{Two pages}
+  First page.\par
+  \framebreak
+  Second page.
+\end{frame}
+\CaptureHeadline
+\appendix
+\begin{frame}{Appendix}
+  Extra material.
+\end{frame}
+\lzuend{End}
+\end{document}
