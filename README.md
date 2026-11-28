@@ -1,6 +1,28 @@
-# 兰州大学 Beamer 幻灯片主题
+# beamer-lzu
 
-主题使用 LaTeX3（expl3）实现，默认用 LuaLaTeX 排版 16∶9 中文幻灯片。封面和结束页沿用积石堂线稿与校标，正文使用原主题的蓝色（`#25506B`）。[查看示例 PDF](main.pdf) · [原版 Touying-LZU v0.1.1](https://mirrors.lzu.edu.cn/github-release/touying-lzu/v0.1.1/)
+Version 0.2.1 (2026-11-28). A LaTeX3 Beamer theme for Lanzhou University
+presentations, inspired by Oscar Tuo's Touying-LZU theme. Maintained by
+zibuyu at https://github.com/LUX-ETVERITAS/beamer-lzu.
+
+Compile with LuaLaTeX. The theme requires Beamer, TikZ, expl3, ctex,
+LuaTeX-ja, and Fandol. Run `l3build doc` to produce the PDF manual and
+examples, or compile `template.tex` three times with `lualatex` to start
+a presentation. Read `beamer-lzu-doc.pdf` for the commands and theme options.
+The source distribution includes the corresponding `.tex` files.
+
+Run `l3build check` to verify navigation and frame numbering. Run
+`l3build ctan` to build the upload archive `beamer-lzu-ctan.zip`.
+
+The code is licensed under the MIT License. See `LICENSE` for the full
+copyright and attribution notices. The supplied university logos are official
+visual identity assets from Touying-LZU. The building background also comes
+from that project. Their redistribution rights should be confirmed before
+submitting this distribution to CTAN.
+
+## 中文说明
+
+兰州大学 Beamer 幻灯片主题，使用 LaTeX3 实现，借鉴了 Oscar Tuo 的
+Touying-LZU。使用 LuaLaTeX 编译，完整命令说明见 `beamer-lzu-doc.pdf`。
 
 ## 开始写报告
 
@@ -10,7 +32,7 @@
 l3build doc
 ```
 
-l3build 读取 `build.lua`，自动调用三遍 LuaLaTeX，将 `main.pdf` 和 `template.pdf` 输出到项目根目录。只编译自己的起步模板可用 `l3build doc template`。中间文件和日志位于 `build/doc/`。
+l3build 读取 `build.lua`，自动调用三遍 LuaLaTeX，将手册、`main.pdf` 和 `template.pdf` 输出到项目根目录。只编译自己的起步模板可用 `l3build doc template`。中间文件和日志位于 `build/doc/`。
 
 修改主题后可运行 `l3build check`。回归测试覆盖动画叠加、跨页正文、章节页和附录的导航与计数。使用 TeX Live 时需要 l3build、LuaLaTeX、Beamer、ctex、LuaTeX-ja、Fandol、PGF/TikZ 和 extsizes。示例使用 TeX Live 自带的 Fandol 中文字体。
 

@@ -1,0 +1,87 @@
+% !TeX program = lualatex
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\title{The beamer-lzu theme}
+\author{zibuyu}
+\date{Version 0.2.1, 2026-11-28}
+\begin{document}
+\maketitle
+
+\section{Overview}
+beamer-lzu is a 16:9 Beamer theme inspired by Oscar Tuo's
+\href{https://github.com/nftuoa/touying-lzu}{Touying-LZU} presentation theme.
+It provides a title page, an automatically linked outline, section overview
+pages, a compact navigation header, a footer with the logical frame number,
+and focus and closing pages. The theme is implemented in LaTeX3 and uses
+Beamer's normal overlay commands. The complete, editable presentation in
+\texttt{main.tex} demonstrates all of these features.
+
+The theme requires LuaLaTeX and the Beamer, TikZ, expl3, ctex, LuaTeX-ja,
+and Fandol packages. The example uses \texttt{ctex} with the Fandol font set.
+
+\section{First presentation}
+Keep \texttt{beamerthemeLZU.sty} and \texttt{assets/} together in the same
+directory as the presentation, or install them together in a TeX tree.
+A minimal document is:
+\begin{verbatim}
+\documentclass[aspectratio=169,9pt,t]{beamer}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usetheme{LZU}
+\title{Presentation title}
+\author{Presenter}
+\institute{Lanzhou University}
+\date{\today}
+\begin{document}
+\maketitle
+\lzuoutline
+\section{Introduction}
+\subsection{Question}
+\begin{frame}{Question}
+  The first point. \uncover<2->{The next point.}
+\end{frame}
+\lzuend{Thank you}
+\end{document}
+\end{verbatim}
+Run \texttt{lualatex} three times to resolve the outline, navigation, and
+TikZ page positions. In this source distribution, \texttt{l3build doc}
+builds the documentation and both example presentations.
+
+\section{Theme commands}
+\begin{description}
+\item[\texttt{\string\maketitle}] Creates an unnumbered title page.
+\item[\texttt{\string\lzuoutline[Title]}] Creates a linked, two-column outline.
+  The optional title defaults to the Chinese word for ``Contents''.
+\item[\texttt{\string\section\{Title\}}] Begins a section and inserts an
+  overview page showing the sections and subsections.
+\item[\texttt{\string\subsection\{Title\}}] Adds an entry to the outline and
+  section overview page.
+\item[\texttt{\string\lzufocus\{Text\}}] Creates an unnumbered blue focus page.
+\item[\texttt{\string\lzuend\{Text\}}] Creates an unnumbered closing page.
+\end{description}
+
+The default \texttt{\string\usetheme\{LZU\}} selects top navigation.
+Set \texttt{navigation=sidebar} for the right sidebar or
+\texttt{navigation=none} to hide the navigation header. Pass the option
+in the optional argument of \texttt{\string\usetheme}.
+The header links to the sections and the first page of each content frame.
+All overlays in a frame share one logical frame number. After
+\texttt{\string\appendix}, the footer's main-frame total stays fixed.
+
+\section{Overlays and handouts}
+Write overlays using Beamer's \texttt{\string\pause},
+\texttt{\string\uncover}, \texttt{\string\visible}, and
+\texttt{overprint} constructs. Each overlay is a PDF page, so any PDF
+viewer can advance it one step at a time. Add the \texttt{handout}
+class option to merge overlays for printed notes. The six animated
+examples in \texttt{main.tex} retain their final state in handout mode.
+
+\section{License and credits}
+The theme is released under the MIT License. See \texttt{LICENSE} for the
+copyright notices of zibuyu and Oscar Tuo. The original Touying-LZU
+project supplies the university visual assets. Its README describes the
+university logo as official visual identity material and the building
+background as AI-generated artwork. Confirm that redistribution of those
+assets is permitted before distributing this package. The source and
+issue tracker are at \url{https://github.com/LUX-ETVERITAS/beamer-lzu}.
+\end{document}
