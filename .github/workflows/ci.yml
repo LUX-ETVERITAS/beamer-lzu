@@ -19,7 +19,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install TeX Live
         uses: zauguin/install-texlive@v4
         with:
@@ -27,7 +27,7 @@ jobs:
           packages: >-
             scheme-basic collection-latexrecommended collection-latexextra
             collection-luatex collection-langchinese collection-pictures
-            collection-fontsrecommended l3build
+            collection-fontsrecommended ctex l3build
       - name: Check theme
         run: l3build check
       - name: Build documentation and examples
